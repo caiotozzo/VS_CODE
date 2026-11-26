@@ -1,0 +1,24 @@
+Exercicio 1 - Estrutura de um Nó
+
+Considere a estrutura abaixo:
+______________________________
+typedef struct No
+{
+    int dado;
+    struct No *proximo;
+} No;
+______________________________
+
+1) Função do campo "dado"
+Será onde ficará guardada a informação do nó, que nesse caso, é um número inteiro (int).
+É o valor que a lista armazena.
+
+2) Função do ponteiro "proximo"
+Ele guarda o endereço de memória do próximo nó da lista e é assim que um nó fica ligado ao outro.
+No último nó, "proximo" vale NULL, o que mostra o fim da lista.
+
+3) Por que o ponteiro é do tipo "struct No *"
+O próximo elemento da lista também é um nó, uma struct No, então o ponteiro precisa 
+apontar para esse mesmo tipo. Ele é escrito como struct No *, e não só No *, porque o nome "No" do typedef só passa
+a existir depois que a struct é fechada. E ele precisa ser um ponteiro: uma struct não pode conter uma 
+cópia dela mesma, porque teria tamanho infinito, enquanto o ponteiro só guarda um endereço, que tem tamanho fixo.
